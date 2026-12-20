@@ -3,10 +3,12 @@ const message = document.getElementById("message");
 const loginButton = document.getElementById("login");
 const resetButton = document.getElementById("reset");
 
-let count = 0;
+let count = Number(localStorage.getItem("count"));
 const goal = 7;
 
 function updateView() {
+    localStorage.setItem("count", count);
+
     countText.textContent = count;
     const remaining = goal - count;
 
@@ -40,3 +42,5 @@ resetButton.addEventListener("click", function(){
     count = 0;
     updateView();
 });
+
+updateView();
